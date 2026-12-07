@@ -1,0 +1,50 @@
+Time resolution is 1 ps
+
+============================================================
+  TESTBENCH: tb_spi_clk_div
+============================================================
+
+[ Test 1 ] Reset behavior
+  sys_rst_n=0 for 5 cycles. Expect fall_en=rise_en=0 during and after.
+  PASS: fall_en=0 during 5-cycle reset
+  PASS: rise_en=0 during 5-cycle reset
+  PASS: fall_en=0 immediately after reset release
+  PASS: rise_en=0 immediately after reset release
+
+[ Test 2 ] clk_div=2, en=1
+  Expect: first pulse fall_en, alternating, 3 cycles apart,
+          SCLK period = 2*(clk_div+1) = 6 cycles.
+  first pulse: fall_en, 3 cycles after en (expect fall_en, 3)
+  PASS: first pulse after en is fall_en
+  PASS: first fall_en is clk_div+1=3 cycles after en
+  PASS: fall_en and rise_en alternate
+  PASS: pulses are clk_div+1=3 cycles apart
+  PASS: fall_en and rise_en never high together
+  SCLK period = 6 cycles (expect 6 -> 50MHz/6 = 8.33 MHz)
+  PASS: SCLK period = 2*(clk_div+1) = 6 cycles
+
+[ Test 3 ] en 1 -> 0
+  Expect: no pulses, counter and phase cleared on next edge and held.
+  PASS: counter=0 one edge after en=0
+  PASS: phase=0 one edge after en=0
+  PASS: no pulse one edge after en=0
+  PASS: no fall_en pulses during 20 cycles of en=0
+  PASS: no rise_en pulses during 20 cycles of en=0
+  PASS: counter held at 0 while en=0
+
+[ Test 4 ] clk_div=0, en=1
+  Expect: a pulse every sys_clk cycle, fall_en first, alternating.
+  PASS: clk_div=0: first pulse is fall_en
+  PASS: clk_div=0: pulse on every cycle
+  PASS: clk_div=0: fall_en/rise_en alternate
+
+[ Test 5 ] (extra) clk_div lowered below the current count
+  clk_div=10, wait for counter=8, set clk_div=3.
+  Expect: counter wraps on the very next cycle with a pulse.
+  counter=0 fall_en=1 (expect 0 1)
+  PASS: counter >= clk_div wraps next cycle
+  PASS: wrap after lowering clk_div gives a pulse
+
+  RESULTS: 21 passed, 0 failed
+  ALL TESTS PASSED
+$finish called at time : 1591 ns : File "C:/Users/Char/Desktop/Projects/ece520-spi-master/spi_controller_caa/spi_controller_caa.srcs/sim_1/new/tb_spi_clk_div.v" Line 232

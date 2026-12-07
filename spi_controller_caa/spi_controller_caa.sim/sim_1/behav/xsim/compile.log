@@ -1,0 +1,4 @@
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Char/Desktop/Projects/ece520-spi-master/spi_controller_caa/spi_controller_caa.srcs/sources_1/new/spi_clk_div.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module spi_clk_div
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Char/Desktop/Projects/ece520-spi-master/spi_controller_caa/spi_controller_caa.srcs/sim_1/new/tb_spi_clk_div.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module tb_spi_clk_div

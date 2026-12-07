@@ -1,0 +1,47 @@
+#-----------------------------------------------------------
+# Vivado v2023.1 (64-bit)
+# SW Build 3865809 on Sun May  7 15:05:29 MDT 2023
+# IP Build 3864474 on Sun May  7 20:36:21 MDT 2023
+# SharedData Build 3865790 on Sun May 07 13:33:03 MDT 2023
+# Start of session at: Mon Dec  7 13:56:54 2026
+# Process ID: 16680
+# Current directory: C:/Users/Char/Desktop/Projects/ece520-spi-master/spi_controller_caa
+# Command line: vivado.exe -gui_launcher_event rodinguilauncherevent8940 C:\Users\Char\Desktop\Projects\ece520-spi-master\spi_controller_caa\spi_controller_caa.xpr
+# Log file: C:/Users/Char/Desktop/Projects/ece520-spi-master/spi_controller_caa/vivado.log
+# Journal file: C:/Users/Char/Desktop/Projects/ece520-spi-master/spi_controller_caa\vivado.jou
+# Running On: Charbel, OS: Windows, CPU Frequency: 3993 MHz, CPU Physical cores: 16, Host memory: 16422 MB
+#-----------------------------------------------------------
+start_gui
+open_project C:/Users/Char/Desktop/Projects/ece520-spi-master/spi_controller_caa/spi_controller_caa.xpr
+update_compile_order -fileset sources_1
+
+launch_simulation
+source tb_spi_shift_reg.tcl
+close_sim
+# Disabling source management mode.  This is to allow the top design properties to be set without GUI intervention.
+set_property source_mgmt_mode None [current_project]
+set_property top tb_spi_clk_div [get_filesets sim_1]
+set_property top_lib xil_defaultlib [get_filesets sim_1]
+# Re-enabling previously disabled source management mode.
+set_property source_mgmt_mode All [current_project]
+update_compile_order -fileset sim_1
+launch_simulation
+source tb_spi_clk_div.tcl
+close_sim
+# Disabling source management mode.  This is to allow the top design properties to be set without GUI intervention.
+set_property source_mgmt_mode None [current_project]
+set_property top tb_spi_fsm [get_filesets sim_1]
+set_property top_lib xil_defaultlib [get_filesets sim_1]
+# Re-enabling previously disabled source management mode.
+set_property source_mgmt_mode All [current_project]
+update_compile_order -fileset sim_1
+create_peripheral xilinx.com user spi_controller 1.0 -dir C:/Users/Char/Desktop/Projects/ece520-spi-master/spi_controller_caa/../ip_repo
+add_peripheral_interface S00_AXI -interface_mode slave -axi_type lite [ipx::find_open_core xilinx.com:user:spi_controller:1.0]
+set_property VALUE 7 [ipx::get_bus_parameters WIZ_NUM_REG -of_objects [ipx::get_bus_interfaces S00_AXI -of_objects [ipx::find_open_core xilinx.com:user:spi_controller:1.0]]]
+generate_peripheral -driver -bfm_example_design -debug_hw_example_design [ipx::find_open_core xilinx.com:user:spi_controller:1.0]
+write_peripheral [ipx::find_open_core xilinx.com:user:spi_controller:1.0]
+set_property  ip_repo_paths  C:/Users/Char/Desktop/Projects/ece520-spi-master/spi_controller_caa/../ip_repo/spi_controller_1_0 [current_project]
+update_ip_catalog -rebuild
+ipx::edit_ip_in_project -upgrade true -name edit_spi_controller_v1_0 -directory C:/Users/Char/Desktop/Projects/ece520-spi-master/spi_controller_caa/../ip_repo c:/Users/Char/Desktop/Projects/ece520-spi-master/ip_repo/spi_controller_1_0/component.xml
+update_compile_order -fileset sources_1
+close_project
